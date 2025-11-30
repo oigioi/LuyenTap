@@ -1,0 +1,8 @@
+﻿@model IEnumerable<NguyenTuanDat_231220738.Models.LoaiSach>
+
+@foreach(var l in Model)
+{
+    <li class="nav-item" id="@l.MaLoai">
+        <a class="nav-link" href="#" >@l.TenLoai</a>
+    </li>
+}

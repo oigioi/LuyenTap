@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/NguyenTuanDat_Layout.cshtml";
+}
+<p>
+    <a asp-action="Create" asp-controller="Home">Thêm mới sách</a>
+</p>
+<div class="row">
+    <h2 class="text-center my-2 py-2">SÁCH BÁN CHẠY - NGUYỄN TUẤN ĐẠT</h2>
+</div>
+<div class="row ">
+    @await Component.InvokeAsync("RenderProduct")
+</div>

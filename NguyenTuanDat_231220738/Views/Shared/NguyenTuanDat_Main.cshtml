@@ -1,0 +1,28 @@
+﻿@model IEnumerable<NguyenTuanDat_231220738.Models.Sach>
+
+<div class="row">
+    <h2 class="text-center my-2 py-2">SÁCH BÁN CHẠY - NGUYỄN TUẤN ĐẠT</h2>
+</div>
+<div class="row">
+    @foreach (var l in Model)
+    {
+        <div class="col-12 col-sm-6 col-md-4 my-2 my-md-0">
+            <div class="item ">
+                <div class="img">
+                    <img src="/Content/images/books/@l.AnhBia" alt="1" class="w-100" />
+                </div>
+                <div class="item-content flex-column ">
+                    <h4 class="text-center pt-2">
+                        <a href="#" class="d-block text-white">
+                            @l.TenSach
+                        </a>
+                    </h4>
+                    <div class="text-yellow d-flex justify-content-between px-3 pb-2 w-100">
+                        <span>$ @l.GiaBan</span>
+                        <span>Xuất bản: 2016</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

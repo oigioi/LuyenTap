@@ -1,0 +1,52 @@
+﻿<header>
+    <div class="container">
+        <div class="d-flex justify-content-start align-items-center">
+            <div class="logo ">
+                <a href="/">
+                    <img src="/Content/images/logo-devmaster.png" alt="Devmaster Academy">
+                </a>
+            </div>
+            <div class=" head-title">
+                <h2>DEVMASTER ACADEMY</h2>
+            </div>
+        </div>
+    </div>
+</header>
+<nav class="navbar navbar-expand-lg bg-green">
+    <div class="container">
+        <a class="navbar-brand" href="#">NGUYỄN TUẤN ĐẠT</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                @await Component.InvokeAsync("RenderNav")
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<script src="/Content/js/jquery-3.7.1.js"></script>
+<script src="/Content/js/popper.min.js"></script>
+<script src="/Content/js/bootstrap.min.js"></script>
+
+<script>
+    var url ='@Url.Action("LocSach","Home")';
+
+    $(document).on('click','li[id]',function(e){
+        e.preventDefault();
+
+        var maloai = $(this).attr('id');
+        $.ajax({
+            url: url,
+            type: 'GET',
+            data: { maLoai: maloai },
+            success: function (result) {
+                $('#tvc-pro .container').html(result);
+            },
+            error: function (err) {
+                console.log(err);
+            }
+        });
+    });
+</script>
